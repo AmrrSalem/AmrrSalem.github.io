@@ -40,13 +40,13 @@
     pointer-events: none;
 }
 
-.hero h1 .word {
+.words-split .word {
     display: inline-block;
     animation: word-in 0.8s var(--ease-out) backwards;
     animation-delay: calc(var(--i) * 80ms);
 }
 
-.hero.words-split h1 {
+.hero h1.words-split {
     animation: none;
 }
 
@@ -56,6 +56,25 @@
         translate: 0 0.6em;
         rotate: 4deg;
     }
+}
+
+/* Blog banners share the hero network */
+.blog-hero,
+.article-header {
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-hero > :not(.hero-network),
+.article-header > :not(.hero-network) {
+    position: relative;
+    z-index: 1;
+}
+
+/* The article card overlaps the banner above it */
+.article-content {
+    position: relative;
+    z-index: 2;
 }
 
 .hero-image {
@@ -104,7 +123,8 @@
     animation-delay: var(--reveal-delay, 0ms);
 }
 
-.highlight-box li.reveal-in {
+.highlight-box li.reveal-in,
+.article-content .timeline-item.reveal-in {
     animation-name: reveal-left;
 }
 
@@ -123,6 +143,32 @@
     }
 }
 
+/* Progress bars on the now page */
+.progress-fill {
+    transform-origin: left;
+}
+
+.progress-fill.reveal-in {
+    animation-name: bar-grow;
+    animation-duration: 1.4s;
+}
+
+@keyframes bar-grow {
+    from {
+        scale: 0 1;
+    }
+}
+
+.stat-value {
+    font-variant-numeric: tabular-nums;
+}
+
+@media print {
+    .reveal {
+        opacity: 1;
+    }
+}
+
 /* Section underline draws itself */
 .section-title::after {
     transition: scale 0.8s var(--ease-out) 0.3s;
@@ -138,7 +184,7 @@
     transform-origin: top;
 }
 
-.timeline-item:nth-child(even) {
+.fade-in-section .timeline-item:nth-child(even) {
     transform: translateX(20px);
 }
 

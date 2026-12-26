@@ -40,32 +40,37 @@
         update();
     };
 
+    // Headline words arrive one by one; icons inside the heading are left alone
     const initHeadline = () => {
-        const hero = document.querySelector('.hero');
-        const heading = hero?.querySelector('h1');
+        const heading = document.querySelector(
+            '.hero h1, .blog-hero h1, .article-header h1, .page-header h1'
+        );
         if (!heading) return;
 
-        const words = heading.textContent.trim().split(/\s+/);
-        heading.textContent = '';
-        words.forEach((word, i) => {
-            const span = document.createElement('span');
-            span.className = 'word';
-            span.style.setProperty('--i', i);
-            span.textContent = word;
-            heading.append(span, ' ');
+        let i = 0;
+        [...heading.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).forEach((node) => {
+            const parts = node.textContent.split(/(\s+)/).filter(Boolean).map((part) => {
+                if (!part.trim()) return ' ';
+                const span = document.createElement('span');
+                span.className = 'word';
+                span.style.setProperty('--i', i++);
+                span.textContent = part;
+                return span;
+            });
+            node.replaceWith(...parts);
         });
-        hero.classList.add('words-split');
+        heading.classList.add('words-split');
     };
 
     // Drifting network of connected points behind the hero
     const initHeroNetwork = () => {
-        const hero = document.querySelector('.hero');
+        const hero = document.querySelector('.hero, .blog-hero, .article-header');
         if (!hero) return;
 
         const canvas = document.createElement('canvas');
         canvas.className = 'hero-network';
         canvas.setAttribute('aria-hidden', 'true');
-        hero.insertBefore(canvas, hero.querySelector('.hero-container'));
+        hero.insertBefore(canvas, hero.querySelector('.hero-container') ?? hero.firstChild);
 
         const ctx = canvas.getContext('2d');
         const LINK = 140;
@@ -175,10 +180,30 @@
         });
     };
 
+    // Counts up to figures such as "$75K", "87%" or "4.8x"
+    const countUp = (element) => {
+        const text = element.textContent;
+        const match = text.match(/^(\D*)(\d+(?:\.\d+)?)(\D*)$/);
+        if (!match) return;
+
+        const [, prefix, number, suffix] = match;
+        const decimals = (number.split('.')[1] || '').length;
+        const start = performance.now();
+        const step = (now) => {
+            const t = Math.min(Math.max(now - start, 0) / 1200, 1);
+            const value = number * (1 - (1 - t) ** 3);
+            element.textContent = t < 1 ? prefix + value.toFixed(decimals) + suffix : text;
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+
     // Cards that scroll into view together appear one after another
     const initReveals = () => {
         const items = document.querySelectorAll(
-            '.highlight-box li, .skill-category, .education-card, .cert-card, .project-card'
+            '.highlight-box li, .skill-category, .education-card, .cert-card, .project-card, ' +
+            '.blog-card, .content-card, .progress-fill, .stat-card, .success-box, .warning-box, ' +
+            '.article-content .timeline-item, .author-section, .share-section'
         );
 
         const observer = new IntersectionObserver((entries) => {
@@ -186,6 +211,7 @@
                 observer.unobserve(target);
                 target.style.setProperty('--reveal-delay', `${i * 90}ms`);
                 target.classList.replace('reveal', 'reveal-in');
+                target.querySelectorAll('.stat-value').forEach(countUp);
             });
         }, { rootMargin: '0px 0px -60px' });
 

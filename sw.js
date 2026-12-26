@@ -3,8 +3,8 @@
    Enables offline functionality and performance optimization
    ============================================================================= */
 
-const CACHE_NAME = 'amr-salem-portfolio-v2';
-const RUNTIME_CACHE = 'runtime-cache-v2';
+const CACHE_NAME = 'amr-salem-portfolio-v3';
+const RUNTIME_CACHE = 'runtime-cache-v3';
 
 // Assets to cache on install
 const STATIC_ASSETS = [
