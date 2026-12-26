@@ -101,6 +101,49 @@
     color: var(--text-light);
 }
 
+/* Blog and now pages */
+:root[data-theme="dark"] .blog-hero,
+:root[data-theme="dark"] .article-header,
+:root[data-theme="dark"] .content-card.highlight {
+    background: linear-gradient(135deg, #1e3a5f 0%, #155e75 100%);
+}
+
+:root[data-theme="dark"] .blog-card,
+:root[data-theme="dark"] .content-card:not(.highlight),
+:root[data-theme="dark"] .coming-soon,
+:root[data-theme="dark"] .article-content,
+:root[data-theme="dark"] .author-section,
+:root[data-theme="dark"] .share-section {
+    background: var(--bg-light);
+}
+
+/* Panels inside those cards */
+:root[data-theme="dark"] .blog-card-header,
+:root[data-theme="dark"] .article-content .stat-card,
+:root[data-theme="dark"] .article-content .timeline-content {
+    background: #273548;
+}
+
+:root[data-theme="dark"] .article-content .highlight-box {
+    background: rgba(96, 165, 250, 0.1);
+}
+
+:root[data-theme="dark"] p code {
+    background: rgba(96, 165, 250, 0.15);
+}
+
+:root[data-theme="dark"] .blog-card .tag {
+    background: #1e4e80;
+}
+
+:root[data-theme="dark"] .content-card a[style*="background"] {
+    background: #0e7490 !important; /* the colour is set inline */
+}
+
+:root[data-theme="dark"] .article-content h3 {
+    color: var(--primary-color);
+}
+
 /* Typing Animation */
 .typing-text {
     display: inline-block;
