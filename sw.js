@@ -3,8 +3,8 @@
    Enables offline functionality and performance optimization
    ============================================================================= */
 
-const CACHE_NAME = 'amr-salem-portfolio-v1';
-const RUNTIME_CACHE = 'runtime-cache-v1';
+const CACHE_NAME = 'amr-salem-portfolio-v2';
+const RUNTIME_CACHE = 'runtime-cache-v2';
 
 // Assets to cache on install
 const STATIC_ASSETS = [
@@ -13,7 +13,9 @@ const STATIC_ASSETS = [
   '/now.html',
   '/blog/index.html',
   '/assets/css/enhancements.css',
+  '/assets/css/animations.css',
   '/assets/js/enhancements.js',
+  '/assets/js/animations.js',
   '/assets/js/skills-chart.js',
   '/imgs/Amr.png'
 ];

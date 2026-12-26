@@ -1,0 +1,189 @@
+/* =============================================================================
+   ANIMATIONS
+   Loaded last. Uses the individual `translate` / `scale` properties where it can,
+   so reveals and hovers don't fight over `transform`.
+   ============================================================================= */
+
+:root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* enhancements.css narrows these to colour-only transitions for the theme switch,
+   which makes reveals and hovers snap. Restore the movement. */
+.btn-primary,
+.btn-secondary,
+.project-card,
+.review-card,
+.timeline-item {
+    transition: opacity 0.6s ease, transform 0.5s var(--ease-out), box-shadow 0.3s ease,
+        background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Scroll progress */
+.scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--gradient-secondary);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 1002;
+    pointer-events: none;
+}
+
+/* Hero */
+.hero-network {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hero h1 .word {
+    display: inline-block;
+    animation: word-in 0.8s var(--ease-out) backwards;
+    animation-delay: calc(var(--i) * 80ms);
+}
+
+.hero.words-split h1 {
+    animation: none;
+}
+
+@keyframes word-in {
+    from {
+        opacity: 0;
+        translate: 0 0.6em;
+        rotate: 4deg;
+    }
+}
+
+.hero-image {
+    perspective: 1000px;
+}
+
+.hero-image-placeholder {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.4s ease-out;
+    animation: portrait-float 7s ease-in-out infinite;
+}
+
+@keyframes portrait-float {
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+/* Button shine */
+.hero .btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(34, 211, 238, 0.35) 50%, transparent 70%);
+    translate: -100% 0;
+    pointer-events: none;
+}
+
+.hero .btn:hover::after {
+    translate: 100% 0;
+    transition: translate 0.7s ease;
+}
+
+/* Scroll reveals: .reveal is only ever added by JS, so content shows without it */
+.reveal {
+    opacity: 0;
+}
+
+.reveal-in {
+    animation: reveal-up 0.7s var(--ease-out) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+}
+
+.highlight-box li.reveal-in {
+    animation-name: reveal-left;
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        translate: 0 32px;
+        scale: 0.97;
+    }
+}
+
+@keyframes reveal-left {
+    from {
+        opacity: 0;
+        translate: -24px 0;
+    }
+}
+
+/* Section underline draws itself */
+.section-title::after {
+    transition: scale 0.8s var(--ease-out) 0.3s;
+}
+
+.fade-in-section:not(.visible) .section-title::after {
+    scale: 0 1;
+}
+
+/* Timeline fills as you scroll */
+.timeline::before {
+    scale: 1 var(--timeline-progress, 1);
+    transform-origin: top;
+}
+
+.timeline-item:nth-child(even) {
+    transform: translateX(20px);
+}
+
+/* Hover details */
+.stat-item:hover {
+    translate: 0 -5px;
+}
+
+.cert-icon,
+.skill-category h4 i {
+    transition: rotate 0.5s var(--ease-out), scale 0.5s var(--ease-out);
+}
+
+.cert-card:hover .cert-icon,
+.skill-category:hover h4 i {
+    rotate: -8deg;
+    scale: 1.12;
+}
+
+/* Hamburger becomes a cross while the menu is open */
+.nav-links.active + .nav-controls .hamburger span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.nav-links.active + .nav-controls .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-links.active + .nav-controls .hamburger span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Visitors who ask for less motion get the finished state straight away */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}

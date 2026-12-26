@@ -65,6 +65,7 @@ const createRipple = (button) => {
 const initTypingAnimation = () => {
     const subtitleElement = document.querySelector('.hero .subtitle');
     if (!subtitleElement) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const roles = [
         'Senior Python Engineer',
@@ -115,7 +116,7 @@ const initTypingAnimation = () => {
 // =============================================================================
 
 const initProjectFiltering = () => {
-    const projectsSection = document.querySelector('#projects .project-grid');
+    const projectsSection = document.querySelector('#projects .projects-grid');
     if (!projectsSection) return;
 
     // Create filter buttons
@@ -165,6 +166,8 @@ const getFilterIcon = (category) => {
     return icons[category] || 'folder';
 };
 
+let filterTimer;
+
 const filterProjects = (category, clickedBtn) => {
     // Update active button
     document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -172,22 +175,23 @@ const filterProjects = (category, clickedBtn) => {
     });
     clickedBtn.classList.add('active');
 
-    // Filter projects
-    const projects = document.querySelectorAll('.project-card');
-    projects.forEach(project => {
-        if (category === 'all' || project.dataset.category?.includes(category)) {
-            project.classList.remove('hidden', 'filtered-out');
-            setTimeout(() => {
-                project.style.opacity = '1';
-                project.style.transform = 'scale(1)';
-            }, 10);
-        } else {
-            project.classList.add('filtered-out');
-            setTimeout(() => {
-                project.classList.add('hidden');
-            }, 400);
-        }
-    });
+    // Fade out what no longer matches, then bring the matches in together
+    clearTimeout(filterTimer);
+    const projects = [...document.querySelectorAll('.project-card')];
+    const matches = project => category === 'all' || project.dataset.category?.split(' ').includes(category);
+
+    projects.forEach(project => project.classList.toggle('filtered-out', !matches(project)));
+
+    filterTimer = setTimeout(() => {
+        projects.forEach(project => {
+            const wasHidden = project.classList.contains('hidden');
+            project.classList.toggle('hidden', !matches(project));
+            if (wasHidden && matches(project)) {
+                project.style.setProperty('--reveal-delay', '0ms');
+                project.classList.add('reveal-in');
+            }
+        });
+    }, 300);
 };
 
 // =============================================================================
@@ -195,6 +199,8 @@ const filterProjects = (category, clickedBtn) => {
 // =============================================================================
 
 const initStatsCounter = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     let animated = false;
 
     const animateCounters = () => {
@@ -242,24 +248,17 @@ const initStatsCounter = () => {
 // =============================================================================
 
 const initLazyLoading = () => {
-    const images = document.querySelectorAll('img[loading="lazy"]');
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        const show = () => img.classList.add('loaded');
 
-    if ('IntersectionObserver' in window) {
-        const imageObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.onload = () => img.classList.add('loaded');
-                    observer.unobserve(img);
-                }
-            });
-        });
-
-        images.forEach(img => imageObserver.observe(img));
-    } else {
-        // Fallback for browsers that don't support IntersectionObserver
-        images.forEach(img => img.classList.add('loaded'));
-    }
+        // The image may have finished loading before this script ran
+        if (img.complete) {
+            show();
+        } else {
+            img.addEventListener('load', show);
+            img.addEventListener('error', show);
+        }
+    });
 };
 
 // =============================================================================

@@ -1810,9 +1810,6 @@
             }
         }
     </style>
-    <!-- AOS (Animate On Scroll) Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
     <!-- Custom Enhancements CSS -->
     
     <!-- PWA Manifest -->
@@ -1852,6 +1849,7 @@
       gtag('config', 'GA_MEASUREMENT_ID');
     </script> -->
     <link rel="stylesheet" href="assets/css/enhancements.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -1934,7 +1932,7 @@
     </section>
 
     <!-- About Section -->
-    <section class="section fade-in-section" id="about" data-aos="fade-up">
+    <section class="section fade-in-section" id="about">
         <div class="section-container">
             <h2 class="section-title">About Me</h2>
             <p class="section-subtitle">From Software Engineering to Data Science Innovation</p>
@@ -2140,7 +2138,7 @@
     </section>
 
     <!-- Experience Section -->
-    <section class="section fade-in-section" id="experience" data-aos="fade-up">
+    <section class="section fade-in-section" id="experience">
         <div class="section-container">
             <h2 class="section-title">Professional Experience</h2>
             <p class="section-subtitle">A track record of delivering impactful data solutions across various industries</p>
@@ -2818,44 +2816,6 @@
         window.addEventListener('scroll', animateSkills);
         window.addEventListener('load', animateSkills);
 
-        // Stats counter animation
-        const animateCounters = () => {
-            const counters = document.querySelectorAll('.stat-number');
-            counters.forEach(counter => {
-                const target = counter.textContent;
-                const number = parseInt(target);
-                if (!isNaN(number)) {
-                    let current = 0;
-                    const increment = number / 50;
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= number) {
-                            counter.textContent = target;
-                            clearInterval(timer);
-                        } else {
-                            counter.textContent = Math.floor(current) + '+';
-                        }
-                    }, 30);
-                }
-            });
-        };
-
-        // Trigger counter animation once when stats section is visible
-        let statsAnimated = false;
-        const checkStatsVisible = () => {
-            const statsSection = document.querySelector('.stats');
-            if (statsSection && !statsAnimated) {
-                const rect = statsSection.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    animateCounters();
-                    statsAnimated = true;
-                }
-            }
-        };
-
-        window.addEventListener('scroll', checkStatsVisible);
-        window.addEventListener('load', checkStatsVisible);
-
         // Interactive project card enhancements
         const projectCards = document.querySelectorAll('.project-card');
         projectCards.forEach(card => {
@@ -2873,14 +2833,6 @@
                 }, 150);
             });
         });
-
-        // Lazy loading for images
-        if ('loading' in HTMLImageElement.prototype) {
-            const images = document.querySelectorAll('img[loading="lazy"]');
-            images.forEach(img => {
-                img.src = img.src;
-            });
-        }
 
         // Stagger animation for cards
         const animateCards = () => {
@@ -2958,18 +2910,9 @@
         window.addEventListener('load', animateTimeline);
     </script>
 
-    <!-- AOS Library JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100
-        });
-    </script>
-
     <!-- Custom Enhancements JS -->
     <script src="assets/js/skills-chart.js"></script>
     <script src="assets/js/enhancements.js"></script>
+    <script src="assets/js/animations.js"></script>
 </body>
 </html>

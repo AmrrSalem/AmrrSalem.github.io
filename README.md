@@ -12,7 +12,7 @@
 
 - **🌓 Dark Mode Toggle** - Theme switcher with localStorage persistence
 - **⌨️ Typing Animation** - Dynamic role display in hero section
-- **🎬 Smooth Animations** - AOS (Animate On Scroll) library integration
+- **🎬 Smooth Animations** - Hero network, staggered scroll reveals and timeline fill, with reduced-motion support
 - **🔍 Project Filtering** - Interactive filtering by technology/domain
 - **📊 Skills Visualization** - Interactive radar chart using Chart.js
 - **📱 Progressive Web App (PWA)** - Offline functionality with service worker
@@ -310,11 +310,11 @@ npx lighthouse https://amrrsalem.github.io/ --view
    ```
 2. Clear cache and hard reload (Ctrl+Shift+R)
 
-### AOS Animations Not Showing
+### Animations Not Showing
 
-1. Check internet connection (CDN dependency)
-2. Verify `data-aos` attributes exist
-3. Check if AOS is initialized in console
+1. Check whether your system has "reduce motion" turned on; the site respects it
+2. Check the console for errors from `assets/js/animations.js`
+3. After editing CSS or JS, bump the cache names in `sw.js` so returning visitors get the new files
 
 ## 🎯 SEO Best Practices
 
@@ -356,7 +356,6 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
-- [AOS](https://michalsnik.github.io/aos/) - Animate On Scroll Library
 - [Chart.js](https://www.chartjs.org/) - Charts and visualizations
 - [Font Awesome](https://fontawesome.com/) - Icons
 - [Prism.js](https://prismjs.com/) - Syntax highlighting
