@@ -119,11 +119,6 @@
     min-height: 2em;
 }
 
-/* AOS Animation Override for Dark Mode */
-:root[data-theme="dark"] [data-aos] {
-    transition-property: transform, opacity, background-color, color, border-color;
-}
-
 /* Project Filter Buttons */
 .project-filters {
     display: flex;
