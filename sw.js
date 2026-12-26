@@ -3,8 +3,8 @@
    Enables offline functionality and performance optimization
    ============================================================================= */
 
-const CACHE_NAME = 'amr-salem-portfolio-v3';
-const RUNTIME_CACHE = 'runtime-cache-v3';
+const CACHE_NAME = 'amr-salem-portfolio-v4';
+const RUNTIME_CACHE = 'runtime-cache-v4';
 
 // Assets to cache on install
 const STATIC_ASSETS = [
@@ -17,7 +17,7 @@ const STATIC_ASSETS = [
   '/assets/js/enhancements.js',
   '/assets/js/animations.js',
   '/assets/js/skills-chart.js',
-  '/imgs/Amr.png'
+  '/imgs/Amr.webp'
 ];
 
 // Install event - cache static assets

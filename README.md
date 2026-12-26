@@ -49,7 +49,8 @@ amrrsalem.github.io/
 │   └── _posts/               # Blog articles (future)
 │
 └── imgs/
-    └── Amr.png               # Profile image
+    ├── Amr.png               # Profile image (original, used in structured data)
+    └── Amr.webp              # Compressed copy shown on the homepage
 ```
 
 ## 🚀 Quick Start
